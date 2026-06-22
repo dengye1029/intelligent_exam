@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>智能组卷页面原型</title>
+  <style>
+    :root {
+      --bg-page: #f4f7fb;
+      --bg-card: #ffffff;
+      --bg-sidebar: #33485f;
+      --bg-topbar: #ffffff;
+      --text-main: #303133;
+      --text-body: #606266;
+      --text-light: #909399;
+      --line: #dcdfe6;
+      --primary: #409eff;
+      --danger: #f56c6c;
+      --shadow-card: 0 8px 24px rgba(31, 45, 61, 0.08);
+      --radius-card: 16px;
+      --radius-input: 6px;
+      --sidebar-width: 156px;
+      --font-ui: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #f7f9fd 0%, #eef3f9 100%);
+      color: var(--text-main);
+      font-family: var(--font-ui);
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: var(--sidebar-width) 1fr;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      background: linear-gradient(180deg, #354b63 0%, #32465a 100%);
+      color: #eaf2fb;
+      padding: 12px 14px 20px;
+      box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .brand {
+      margin: 4px 0 20px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.4px;
+    }
+
+    .menu {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 6px;
+      border-radius: 10px;
+      color: #e6edf6;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .menu-item:hover {
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateX(1px);
+    }
+
+    .menu-dot {
+      width: 12px;
+      height: 12px;
+      border: 1px solid #d7e1ec;
+      border-radius: 2px;
+      flex: 0 0 auto;
+    }
+
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar {
+      height: 48px;
+      padding: 0 18px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg-topbar);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 14px;
+      font-size: 14px;
+    }
+
+    .topbar a {
+      text-decoration: none;
+    }
+
+    .topbar .user-link {
+      color: var(--primary);
+    }
+
+    .topbar .danger-link {
+      color: var(--danger);
+    }
+
+    .page {
+      padding: 18px 16px 28px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    .back-link {
+      font-size: 14px;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .divider {
+      width: 1px;
+      height: 18px;
+      background: #d0d3da;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid rgba(220, 223, 230, 0.95);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 46px;
+      padding: 0 14px;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .condition-body {
+      padding: 14px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .field {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      align-items: start;
+      gap: 8px;
+    }
+
+    .field-label {
+      padding-top: 8px;
+      text-align: right;
+      font-weight: 700;
+      color: #50545d;
+      white-space: nowrap;
+    }
+
+    .field-control {
+      min-width: 0;
+    }
+
+    .input-like,
+    .textarea-like {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-input);
+      background: #ffffff;
+      color: var(--text-body);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-like {
+      height: 28px;
+      padding: 0 8px;
+      display: flex;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .textarea-like {
+      min-height: 72px;
+      padding: 8px 10px;
+      line-height: 1.45;
+      font-size: 13px;
+      white-space: pre-line;
+    }
+
+    .input-like:focus-within,
+    .textarea-like:focus-within {
+      border-color: rgba(64, 158, 255, 0.9);
+      box-shadow: 0 0 0 3px rgba(64, 158, 255, 0.12);
+    }
+
+    .stepper {
+      width: 120px;
+      height: 30px;
+      display: grid;
+      grid-template-columns: 30px 1fr 30px;
+      border: 1px solid var(--primary);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .stepper button {
+      border: 0;
+      background: #f7fbff;
+      color: var(--primary);
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+      transition: background-color 0.2s ease;
+    }
+
+    .stepper button:hover {
+      background: #eef6ff;
+    }
+
+    .stepper input {
+      border: 0;
+      border-left: 1px solid var(--primary);
+      border-right: 1px solid var(--primary);
+      text-align: center;
+      color: var(--text-body);
+      background: #ffffff;
+      outline: none;
+    }
+
+    .class-metric {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 4px;
+      color: var(--text-light);
+      font-size: 13px;
+    }
+
+    .class-metric strong {
+      color: var(--primary);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .primary-button {
+      height: 28px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #52abff 0%, #409eff 100%);
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 8px 16px rgba(64, 158, 255, 0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .primary-button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 18px rgba(64, 158, 255, 0.28);
+    }
+
+    .result-body {
+      padding: 14px;
+    }
+
+    .result-topbar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 12px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      min-height: 54px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: linear-gradient(180deg, #fafcff 0%, #f4f7fb 100%);
+    }
+
+    .stat-title {
+      margin-bottom: 4px;
+      color: var(--text-light);
+      font-size: 13px;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .table-wrap {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 13px;
+      color: var(--text-body);
+    }
+
+    thead {
+      background: #f5f7fa;
+      color: #606266;
+    }
+
+    th,
+    td {
+      padding: 11px 10px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      word-break: break-word;
+    }
+
+    th:last-child,
+    td:last-child {
+      border-right: 0;
+    }
+
+    tbody tr:hover {
+      background: #f8fbff;
+    }
+
+    .col-id { width: 64px; }
+    .col-type { width: 92px; }
+    .col-point { width: 166px; }
+    .col-difficulty,
+    .col-score { width: 76px; }
+
+    @media (max-width: 1180px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 820px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        padding-bottom: 14px;
+      }
+
+      .menu {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .menu-item {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .menu-item span:last-child {
+        font-size: 12px;
+      }
+
+      .page {
+        padding: 14px 10px 24px;
+      }
+
+      .field {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .field-label {
+        padding-top: 0;
+        text-align: left;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+      }
+
+      table {
+        min-width: 760px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">在线练习与测试系统</div>
+      <ul class="menu">
+        <li class="menu-item"><span class="menu-dot"></span><span>系统首页</span></li>
+        <li class="menu-item"><span class="menu-dot"></span><span>题库管理</span></li>
+        <li class="menu-item"><span class="menu-dot"></span><span>试卷管理</span></li>
+        <li class="menu-item"><span class="menu-dot"></span><span>考试管理</span></li>
+        <li class="menu-item"><span class="menu-dot"></span><span>练习中心</span></li>
+        <li class="menu-item"><span class="menu-dot"></span><span>班级管理</span></li>
+      </ul>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <a class="user-link" href="javascript:void(0)">个人中心</a>
+        <a class="danger-link" href="javascript:void(0)">退出登录</a>
+        <span>李老师</span>
+      </header>
+
+      <section class="page">
+        <div class="breadcrumb">
+          <a class="back-link" href="javascript:void(0)">← 返回</a>
+          <span class="divider"></span>
+          <h1 class="page-title">新建智能组卷</h1>
+        </div>
+
+        <div class="content-grid">
+          <section class="card">
+            <div class="card-header">组卷条件</div>
+            <div class="condition-body">
+              <div class="form-grid">
+                <div class="field">
+                  <div class="field-label">试卷名称</div>
+                  <div class="field-control"><div class="input-like">高一数学诊断卷</div></div>
+                </div>
+
+                <div class="field">
+                  <div class="field-label">学科</div>
+                  <div class="field-control"><div class="input-like">数学</div></div>
+                </div>
+
+                <div class="field">
+                  <div class="field-label">目标班级</div>
+                  <div class="field-control"><div class="input-like">高一(2)班</div></div>
+                </div>
+
+                <div class="field">
+                  <div class="field-label">时长(分)</div>
+                  <div class="field-control">
+                    <div class="stepper">
+                      <button type="button" data-step="-5" aria-label="减少时长">−</button>
+                      <input id="durationInput" type="text" value="90" aria-label="考试时长">
+                      <button type="button" data-step="5" aria-label="增加时长">+</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <div class="field-label">总分</div>
+                  <div class="field-control"><div class="input-like">100</div></div>
+                </div>
+
+                <div class="field">
+                  <div class="field-label">知识点覆盖要求</div>
+                  <div class="field-control">
+                    <div class="textarea-like">函数基础  4题 × 5分
+三角函数  4题 × 5分
+立体几何  2题 × 10分
+导数应用  2题 × 10分</div>
+                  </div>
+                </div>
+
+                <div class="class-metric">
+                  <span>目标班级平均正确率</span>
+                  <strong>62.4%</strong>
+                </div>
+
+                <div style="display:flex; justify-content:center;">
+                  <button class="primary-button" type="button">智能生成</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">生成结果</div>
+            <div class="result-body">
+              <div class="result-topbar">
+                <button class="primary-button" type="button">重新生成</button>
+              </div>
+
+              <div class="stats-grid">
+                <article class="stat-card">
+                  <div class="stat-title">平均正确率</div>
+                  <div class="stat-value">62.4%</div>
+                </article>
+                <article class="stat-card">
+                  <div class="stat-title">薄弱知识点数</div>
+                  <div class="stat-value">4</div>
+                </article>
+                <article class="stat-card">
+                  <div class="stat-title">已选题数</div>
+                  <div class="stat-value">12</div>
+                </article>
+                <article class="stat-card">
+                  <div class="stat-title">总分</div>
+                  <div class="stat-value">100</div>
+                </article>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th class="col-id">题号</th>
+                      <th class="col-type">题型</th>
+                      <th class="col-point">知识点</th>
+                      <th class="col-difficulty">难度</th>
+                      <th class="col-score">分值</th>
+                      <th>适配说明</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td>单选题</td>
+                      <td>函数基础</td>
+                      <td>2</td>
+                      <td>5</td>
+                      <td>匹配班级基础掌握水平，用于稳定得分区间</td>
+                    </tr>
+                    <tr>
+                      <td>2</td>
+                      <td>单选题</td>
+                      <td>函数基础</td>
+                      <td>2</td>
+                      <td>5</td>
+                      <td>优先补足函数基础覆盖数量</td>
+                    </tr>
+                    <tr>
+                      <td>3</td>
+                      <td>多选题</td>
+                      <td>三角函数</td>
+                      <td>3</td>
+                      <td>5</td>
+                      <td>根据近三次练习正确率选择中等难度题目</td>
+                    </tr>
+                    <tr>
+                      <td>4</td>
+                      <td>判断题</td>
+                      <td>立体几何</td>
+                      <td>3</td>
+                      <td>10</td>
+                      <td>对应班级薄弱知识点，适合巩固训练</td>
+                    </tr>
+                    <tr>
+                      <td>5</td>
+                      <td>简答题</td>
+                      <td>导数应用</td>
+                      <td>4</td>
+                      <td>10</td>
+                      <td>用于区分高掌握度学生和中等水平学生</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const durationInput = document.querySelector("#durationInput");
+    const stepButtons = document.querySelectorAll("[data-step]");
+
+    function normalizeDuration(value) {
+      const parsed = Number.parseInt(value, 10);
+      if (Number.isNaN(parsed)) {
+        return 90;
+      }
+      return Math.min(180, Math.max(30, parsed));
+    }
+
+    stepButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const step = Number.parseInt(button.dataset.step, 10);
+        const nextValue = normalizeDuration(durationInput.value) + step;
+        durationInput.value = normalizeDuration(nextValue);
+      });
+    });
+
+    durationInput.addEventListener("blur", () => {
+      durationInput.value = normalizeDuration(durationInput.value);
+    });
+  </script>
+</body>
+</html>

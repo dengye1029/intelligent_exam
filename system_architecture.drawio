@@ -1,0 +1,91 @@
+<mxfile host="65bd71144e">
+    <diagram id="2KpunrOXARc5G8RxNJnW" name="第 1 页">
+        <mxGraphModel dx="1235" dy="625" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" background="#ffffff" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="L1_title" value="展示层" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=1 2;fillColor=#FFFFFF;strokeColor=#333333;fontColor=#333333;fontSize=14;" parent="1" vertex="1">
+                    <mxGeometry x="80" y="80" width="100" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="L1_box" value="" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=1 2;fillColor=none;strokeColor=#333333;" parent="1" vertex="1">
+                    <mxGeometry x="200" y="80" width="480" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="L1_c1" value="用户端 (Vue3)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3366CC;fontColor=#333333;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="250" y="100" width="160" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="L1_c2" value="管理端 (Vue3)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3366CC;fontColor=#333333;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="470" y="100" width="160" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="L2_title" value="网关层" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=1 2;fillColor=#FFFFFF;strokeColor=#333333;fontColor=#333333;fontSize=14;" parent="1" vertex="1">
+                    <mxGeometry x="80" y="180" width="100" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="L2_box" value="" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=1 2;fillColor=none;strokeColor=#333333;" parent="1" vertex="1">
+                    <mxGeometry x="200" y="180" width="480" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="L2_c1" value="Nginx负载均衡" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3366CC;fontColor=#333333;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="250" y="200" width="160" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="L2_c2" value="Spring Security认证" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3366CC;fontColor=#333333;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="470" y="200" width="160" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="L3_title" value="服务层" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=1 2;fillColor=#FFFFFF;strokeColor=#333333;fontColor=#333333;fontSize=14;" parent="1" vertex="1">
+                    <mxGeometry x="80" y="280" width="100" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="L3_box" value="" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=1 2;fillColor=none;strokeColor=#333333;" parent="1" vertex="1">
+                    <mxGeometry x="200" y="280" width="480" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="L3_c1" value="试题管理" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3366CC;fontColor=#333333;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="230" y="300" width="90" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="L3_c2" value="考卷管理" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3366CC;fontColor=#333333;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="340" y="300" width="90" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="L3_c3" value="练习/错题" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3366CC;fontColor=#333333;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="450" y="300" width="90" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="L3_c4" value="学情分析" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3366CC;fontColor=#333333;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="560" y="300" width="90" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="L3_c5" value="权限管理" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3366CC;fontColor=#333333;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="230" y="350" width="90" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="L3_c6" value="用户管理" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3366CC;fontColor=#333333;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="340" y="350" width="90" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="L3_c7" value="班级管理" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3366CC;fontColor=#333333;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="450" y="350" width="90" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="L3_c8" value="智能组卷" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3366CC;fontColor=#333333;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="560" y="350" width="90" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="L4_title" value="基础数据层" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=1 2;fillColor=#FFFFFF;strokeColor=#333333;fontColor=#333333;fontSize=14;" parent="1" vertex="1">
+                    <mxGeometry x="80" y="420" width="100" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="L4_box" value="" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=1 2;fillColor=none;strokeColor=#333333;" parent="1" vertex="1">
+                    <mxGeometry x="200" y="420" width="480" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="L4_c1" value="MyBatis-Plus" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3366CC;fontColor=#333333;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="240" y="440" width="110" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="L4_c2" value="NLP文本分析" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3366CC;fontColor=#333333;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="385" y="440" width="110" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="L4_c3" value="JWT令牌服务" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3366CC;fontColor=#333333;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="530" y="440" width="110" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="L5_title" value="持久化层" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=1 2;fillColor=#FFFFFF;strokeColor=#333333;fontColor=#333333;fontSize=14;" parent="1" vertex="1">
+                    <mxGeometry x="80" y="520" width="100" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="L5_box" value="" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=1 2;fillColor=none;strokeColor=#333333;" parent="1" vertex="1">
+                    <mxGeometry x="200" y="520" width="480" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="L5_c1" value="MySQL" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#FFFFFF;strokeColor=#3366CC;fontColor=#333333;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="410" y="540" width="60" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="Diagram_Title" value="图 4.1 智能题库系统架构图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="280" y="650" width="300" height="30" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
